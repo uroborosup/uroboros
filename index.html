@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Catalogue Vintage</title>
+<style>
+  body { text-align:center; font-family:Arial,sans-serif; }
+  #catalogue { width:800px; cursor:pointer; border:1px solid #ccc; }
+  #zoom {
+    display:none;
+    position:fixed;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:920px;
+    height:1600px;
+    overflow:hidden;
+    border:2px solid #333;
+    background:#fff;
+    z-index:100;
+  }
+  #zoom img { position:absolute; width:7844px; height:14999px; }
+</style>
+</head>
+<body>
+
+<h1>Catalogue Vintage</h1>
+
+<img id="catalogue" src="catalogue.png" alt="Catalogue vintage">
+
+<div id="zoom">
+  <img id="zoom-img" src="catalogue.png">
+</div>
+
+<script>
+const catalogue = document.getElementById('catalogue');
+const zoom = document.getElementById('zoom');
+const zoomImg = document.getElementById('zoom-img');
+
+catalogue.addEventListener('click', e => {
+  zoom.style.display = 'block';
+  
+  const rect = catalogue.getBoundingClientRect();
+  const scaleX = 7844 / rect.width;
+  const scaleY = 14999 / rect.height;
+
+  // position du clic en pixels sur l'image originale
+  const clickX = (e.clientX - rect.left) * scaleX;
+  const clickY = (e.clientY - rect.top) * scaleY;
+
+  // positionner l'image dans le div zoom pour centrer sur le clic
+  let left = -clickX + 920/2;
+  let top = -clickY + 1600/2;
+
+  // limites pour ne pas dépasser les bords
+  left = Math.min(0, Math.max(left, 920 - 7844));
+  top = Math.min(0, Math.max(top, 1600 - 14999));
+
+  zoomImg.style.left = left + 'px';
+  zoomImg.style.top = top + 'px';
+});
+
+zoom.addEventListener('click', () => {
+  zoom.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
